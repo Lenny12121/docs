@@ -1,6 +1,6 @@
 ---
 title: "Connect an MCP client"
-description: "Step-by-step setup for Claude, ChatGPT, Cursor, and other MCP clients."
+description: "Step-by-step setup for Claude, ChatGPT, Cursor, Lovable, and other MCP clients."
 sidebarTitle: "Client setup"
 ---
 
@@ -49,6 +49,22 @@ Add Mentionpath to your MCP config, then enable it in Cursor settings:
 ```
 
 Open **Cursor → Settings → MCP**, toggle Mentionpath on, and complete OAuth in the browser.
+
+## Lovable
+
+Lovable connects to remote MCP servers as [chat connectors](https://docs.lovable.dev/integrations/mcp-servers). Custom servers are supported on all paid plans.
+
+<Steps>
+  <Step title="Open Chat connectors">
+    In Lovable, go to **Connectors → Chat connectors** and click **New MCP server**.
+  </Step>
+  <Step title="Enter server details">
+    Set a name (for example, **Mentionpath**) and paste `https://api.mentionpath.ai/mcp` as the server URL.
+  </Step>
+  <Step title="Authorize">
+    Leave authentication on **OAuth** (default), click **Add & authorize**, then sign in to Mentionpath and approve the requested scopes.
+  </Step>
+</Steps>
 
 ## Claude Code (CLI)
 
