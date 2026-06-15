@@ -1,0 +1,93 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "almond",
+  "name": "Mentionpath",
+  "colors": {
+    "primary": "#218ecc",
+    "light": "#ebf7f8",
+    "dark": "#7c98b0"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Dashboard",
+        "href": "https://app.mentionpath.ai"
+      }
+    ]
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "onboarding"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/domain-dna",
+              "features/prompts",
+              "features/analytics",
+              "features/traffic",
+              "features/site-health",
+              "features/opportunities"
+            ]
+          },
+          {
+            "group": "Content",
+            "pages": [
+              "content/articles",
+              "content/knowledge-base",
+              "content/prompt-research"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              "integrations/google-analytics",
+              "integrations/google-search-console"
+            ]
+          },
+          {
+            "group": "Account & Billing",
+            "pages": [
+              "account/plans",
+              "account/team",
+              "account/settings"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "appearance": {
+    "strict": true
+  },
+  "seo": {
+    "indexing": "all"
+  },
+  "metadata": {
+    "timestamp": false
+  },
+  "interaction": {
+    "drilldown": false
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "logo": "/images/Mentionpath-logo-white.svg",
+  "background": {
+    "decoration": "grid"
+  },
+  "favicon": "/images/square-icon-mentionpath.svg",
+  "styling": {
+    "eyebrows": "breadcrumbs"
+  }
+}

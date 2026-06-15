@@ -1,0 +1,88 @@
+{
+  "projectType": "saas",
+  "projectName": "Mentionpath",
+  "projectDescription": "Mentionpath is an AI visibility and brand monitoring platform that tracks how your brand appears in AI-generated responses, monitors mentions and sentiment, audits site health, and generates optimized content.",
+  "theme": "almond",
+  "primaryColor": "#218ecc",
+  "lightColor": "#ebf7f8",
+  "darkColor": "#7c98b0",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "onboarding"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/domain-dna",
+              "features/prompts",
+              "features/analytics",
+              "features/traffic",
+              "features/site-health",
+              "features/opportunities"
+            ]
+          },
+          {
+            "group": "Content",
+            "pages": [
+              "content/articles",
+              "content/knowledge-base",
+              "content/prompt-research"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              "integrations/google-analytics",
+              "integrations/google-search-console"
+            ]
+          },
+          {
+            "group": "Account & Billing",
+            "pages": [
+              "account/plans",
+              "account/team",
+              "account/settings"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "AI Visibility tracking — monitor how often your brand appears in AI-generated responses across ChatGPT, Perplexity, and other LLMs",
+    "Prompt monitoring — track specific prompts and queries across AI providers and geographies",
+    "Sentiment analysis — measure sentiment score and trends for AI mentions of your brand",
+    "Site Health audits — automated SEO and content quality audits with page-level scoring",
+    "Domain DNA — brand profile builder covering organization details, products, competitors, topics, and writing style",
+    "AI-powered article creation — generate and manage content optimized for AI visibility",
+    "Traffic analytics — unified GA4 and Google Search Console dashboards with AI traffic filters",
+    "Opportunities — dynamically generated action items surfaced from all platform data",
+    "Prompt Research — discover and evaluate new prompt opportunities by topic theme",
+    "Knowledge Base — upload reference documents to improve AI training quality"
+  ],
+  "publicApiSurface": [
+    "GET /api/visibility — AI visibility score and mention rate over time",
+    "GET /api/mentions — brand mentions across AI providers and prompt runs",
+    "GET /api/sources — sources cited in AI responses mentioning the brand",
+    "GET /api/sentiment — sentiment scores and label distribution for mentions",
+    "GET /api/prompts — list and manage monitored prompts",
+    "GET /api/prompt-research/themes — research theme suggestions and queries",
+    "GET /api/opportunities — action items prioritized by severity and group",
+    "GET /api/articles — list and manage AI-generated articles",
+    "GET /api/site-health — audit scores and page-level health data",
+    "GET /api/traffic — GA4 and GSC traffic metrics and breakdowns",
+    "GET /api/integrations — connected integration status and resources",
+    "GET /api/domains — domain profile and configuration",
+    "GET /api/billing — subscription plan and usage limits"
+  ]
+}
