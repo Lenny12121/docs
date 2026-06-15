@@ -1,0 +1,505 @@
+openapi: 3.1.0
+info:
+  title: Mentionpath API
+  version: 1.0.0
+  description: |
+    Programmatic access to Mentionpath workspace data and actions.
+
+    The REST API mirrors the MCP tool surface. Reads return immediately. Mutations may return
+    `202` with `APPROVAL_REQUIRED` when invoked with a token that requires human approval.
+
+    Base URL: `https://api.mentionpath.ai/api/v1`
+servers:
+  - url: https://api.mentionpath.ai/api/v1
+    description: Production
+security:
+  - bearerAuth: []
+components:
+  parameters:
+    domainId:
+      name: domainId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    promptId:
+      name: promptId
+      in: path
+      required: true
+      schema:
+        type: integer
+    dateFrom:
+      name: dateFrom
+      in: query
+      schema:
+        type: string
+        format: date
+    dateTo:
+      name: dateTo
+      in: query
+      schema:
+        type: string
+        format: date
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: API token or OAuth access token from Account → API in the Mentionpath app.
+  schemas:
+    ApprovalRequired:
+      type: object
+      required: [status, approvalRequestId, approvalUrl]
+      properties:
+        status:
+          type: string
+          enum: [APPROVAL_REQUIRED]
+        approvalRequestId:
+          type: string
+          format: uuid
+        approvalUrl:
+          type: string
+          format: uri
+tags:
+  - name: Domains
+  - name: Prompts
+  - name: Audits
+  - name: Competitors
+  - name: Visibility
+  - name: Mentions
+  - name: Traffic
+  - name: Webflow
+  - name: Approvals
+paths:
+  /domains:
+    get:
+      tags: [Domains]
+      summary: List domains
+      operationId: listDomains
+      responses:
+        '200':
+          description: Domains accessible to the token
+  /domains/{domainId}/prompts:
+    get:
+      tags: [Prompts]
+      summary: List prompts
+      operationId: listPrompts
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+      responses:
+        '200':
+          description: Prompt definitions for the domain
+    post:
+      tags: [Prompts]
+      summary: Create prompt
+      operationId: createPrompt
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title:
+                  type: string
+                locations:
+                  type: string
+                categoryType:
+                  type: string
+                  enum: [commercial, informational, brand]
+                status:
+                  type: string
+                  enum: [active, archived]
+      responses:
+        '200':
+          description: Prompt created
+        '202':
+          description: Approval required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalRequired'
+  /domains/{domainId}/prompts/{promptId}:
+    get:
+      tags: [Prompts]
+      summary: Get prompt
+      operationId: getPrompt
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - $ref: '#/components/parameters/promptId'
+      responses:
+        '200':
+          description: Prompt definition
+        '404':
+          description: Not found
+    patch:
+      tags: [Prompts]
+      summary: Update prompt
+      operationId: updatePrompt
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - $ref: '#/components/parameters/promptId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                locations:
+                  type: string
+                categoryType:
+                  type: string
+                  enum: [commercial, informational, brand]
+                status:
+                  type: string
+                  enum: [active, archived]
+      responses:
+        '200':
+          description: Updated
+        '202':
+          description: Approval required
+    delete:
+      tags: [Prompts]
+      summary: Delete prompt
+      operationId: deletePrompt
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - $ref: '#/components/parameters/promptId'
+      responses:
+        '200':
+          description: Deleted
+        '202':
+          description: Approval required
+  /domains/{domainId}/audits/latest:
+    get:
+      tags: [Audits]
+      summary: Latest audit summary
+      operationId: getLatestAudit
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+      responses:
+        '200':
+          description: Latest audit score summary
+  /domains/{domainId}/audits/issues:
+    get:
+      tags: [Audits]
+      summary: Open audit issues
+      operationId: listAuditIssues
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+      responses:
+        '200':
+          description: Open issues
+  /domains/{domainId}/audits/runs/{runId}:
+    get:
+      tags: [Audits]
+      summary: Get audit run
+      operationId: getAuditRun
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - name: runId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Run status and results
+  /domains/{domainId}/audits:
+    post:
+      tags: [Audits]
+      summary: Trigger audit
+      operationId: triggerAudit
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+      responses:
+        '200':
+          description: Audit started
+        '202':
+          description: Approval required
+  /domains/{domainId}/competitors:
+    get:
+      tags: [Competitors]
+      summary: List competitors
+      operationId: listCompetitors
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+      responses:
+        '200':
+          description: Tracked competitors
+    post:
+      tags: [Competitors]
+      summary: Add competitor
+      operationId: addCompetitor
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [domain, brandName]
+              properties:
+                domain:
+                  type: string
+                brandName:
+                  type: string
+      responses:
+        '200':
+          description: Competitor added
+        '202':
+          description: Approval required
+  /domains/{domainId}/visibility/summary:
+    get:
+      tags: [Visibility]
+      summary: Visibility KPIs
+      operationId: visibilitySummary
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - $ref: '#/components/parameters/dateFrom'
+        - $ref: '#/components/parameters/dateTo'
+      responses:
+        '200':
+          description: Visibility, mention rate, citation rate
+  /domains/{domainId}/visibility/by-platform:
+    get:
+      tags: [Visibility]
+      summary: Visibility by platform
+      operationId: visibilityByPlatform
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - $ref: '#/components/parameters/dateFrom'
+        - $ref: '#/components/parameters/dateTo'
+      responses:
+        '200':
+          description: Platform comparison
+  /domains/{domainId}/visibility/brand-rankings:
+    get:
+      tags: [Visibility]
+      summary: Brand rankings
+      operationId: visibilityBrandRankings
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - $ref: '#/components/parameters/dateFrom'
+        - $ref: '#/components/parameters/dateTo'
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            maximum: 100
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Paginated rankings
+  /domains/{domainId}/mentions/summary:
+    get:
+      tags: [Mentions]
+      summary: Mentions summary
+      operationId: mentionsSummary
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - $ref: '#/components/parameters/dateFrom'
+        - $ref: '#/components/parameters/dateTo'
+      responses:
+        '200':
+          description: Mentions and citations KPIs
+  /domains/{domainId}/mentions/by-prompt:
+    get:
+      tags: [Mentions]
+      summary: Mentions by prompt
+      operationId: mentionsByPrompt
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - $ref: '#/components/parameters/dateFrom'
+        - $ref: '#/components/parameters/dateTo'
+      responses:
+        '200':
+          description: Per-prompt analytics
+  /domains/{domainId}/mentions/platform-performance:
+    get:
+      tags: [Mentions]
+      summary: Platform performance
+      operationId: mentionsPlatformPerformance
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - $ref: '#/components/parameters/dateFrom'
+        - $ref: '#/components/parameters/dateTo'
+      responses:
+        '200':
+          description: Mentions by AI platform
+  /domains/{domainId}/traffic/summary:
+    get:
+      tags: [Traffic]
+      summary: Traffic summary
+      operationId: trafficSummary
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - $ref: '#/components/parameters/dateFrom'
+        - $ref: '#/components/parameters/dateTo'
+      responses:
+        '200':
+          description: GA4 and GSC summaries when connected
+  /domains/{domainId}/webflow/auth-status:
+    get:
+      tags: [Webflow]
+      summary: Webflow auth status
+      operationId: webflowAuthStatus
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+      responses:
+        '200':
+          description: Connection health
+  /domains/{domainId}/webflow/collections:
+    get:
+      tags: [Webflow]
+      summary: List collections
+      operationId: webflowListCollections
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+      responses:
+        '200':
+          description: Enabled CMS collections
+  /domains/{domainId}/webflow/collections/{collectionId}/items:
+    get:
+      tags: [Webflow]
+      summary: List CMS items
+      operationId: webflowListItems
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - name: collectionId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            maximum: 200
+      responses:
+        '200':
+          description: Cursor-paginated items
+  /domains/{domainId}/webflow/items/{documentId}:
+    get:
+      tags: [Webflow]
+      summary: Get CMS item
+      operationId: webflowGetItem
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - name: documentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Item field data
+  /domains/{domainId}/webflow/drafts:
+    post:
+      tags: [Webflow]
+      summary: Create Webflow draft
+      operationId: webflowCreateDraft
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [collectionId, fieldData]
+              properties:
+                collectionId:
+                  type: string
+                fieldData:
+                  type: object
+                slug:
+                  type: string
+      responses:
+        '200':
+          description: Draft created
+        '202':
+          description: Approval required
+  /domains/{domainId}/webflow/drafts/{itemId}:
+    patch:
+      tags: [Webflow]
+      summary: Update Webflow draft
+      operationId: webflowUpdateDraft
+      parameters:
+        - $ref: '#/components/parameters/domainId'
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [collectionId, fieldData]
+              properties:
+                collectionId:
+                  type: string
+                fieldData:
+                  type: object
+                slug:
+                  type: string
+      responses:
+        '200':
+          description: Draft updated
+        '202':
+          description: Approval required
+  /approvals:
+    get:
+      tags: [Approvals]
+      summary: List pending approvals
+      operationId: listApprovals
+      responses:
+        '200':
+          description: Pending requests (trusted service accounts only)
+  /approvals/{id}/approve:
+    post:
+      tags: [Approvals]
+      summary: Approve request
+      operationId: approveRequest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Approved
+  /approvals/{id}/deny:
+    post:
+      tags: [Approvals]
+      summary: Deny request
+      operationId: denyRequest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Denied

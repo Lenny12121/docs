@@ -1,12 +1,12 @@
 ---
 title: "Integrations overview — connect your data sources"
-description: "Connect Google Analytics 4 and Google Search Console to Mentionpath to bring web traffic and search performance data directly into your Traffic dashboard."
+description: "Connect Google Analytics 4, Google Search Console, Webflow, and MCP clients to Mentionpath."
 sidebarTitle: "Overview"
 ---
 
-Integrations let you pull data from external services into Mentionpath so you can see your web traffic and search performance alongside your AI visibility metrics. Once connected, data from each integration flows into the **Traffic** dashboard, giving you a unified view of how people find and visit your site — whether through traditional search, direct channels, or AI referrers.
+Integrations let you pull data from external services into Mentionpath and connect AI assistants to your workspace. Traffic integrations feed the **Traffic** dashboard. Webflow syncs CMS content for Articles. MCP clients connect to the same analytics and actions as the [REST API](/api/authentication).
 
-Integrations are configured per domain. If you manage multiple domains in Mentionpath, you connect and manage integrations separately for each one.
+Integrations are configured per domain. If you manage multiple domains, you connect and manage each one separately.
 
 ## Available integrations
 
@@ -17,11 +17,17 @@ Integrations are configured per domain. If you manage multiple domains in Mentio
   <Card title="Google Search Console" icon="magnifying-glass" href="/integrations/google-search-console">
     Pull clicks, impressions, CTR, average position, top queries, and top pages from Search Console. Understand how your site performs in traditional Google Search to complement your AI visibility data.
   </Card>
+  <Card title="Webflow" icon="layout-template" href="/integrations/webflow">
+    Sync Webflow CMS content into Mentionpath and create or update CMS drafts from Articles, the REST API, or MCP.
+  </Card>
+  <Card title="MCP clients" icon="plug" href="/mcp/overview">
+    Connect Claude, ChatGPT, Cursor, and other MCP clients to query AI visibility data and propose changes with OAuth.
+  </Card>
 </CardGroup>
 
 ## Finding your integrations
 
-To view and manage your integrations, go to **Account Settings** and open the **Integrations** tab. From there you can connect new integrations, check the status of existing ones, select which properties to use in the Traffic dashboard, and disconnect integrations you no longer need.
+Open **Account → Integrations** to connect analytics and Webflow per domain, or to open MCP client setup guides. API tokens, usage, and approvals live under **Account → API**, **Account → Usage**, and **Account → Approvals**.
 
 ## Integration statuses
 
@@ -47,7 +53,7 @@ An integration can show a status of **active** while its auth state is **expired
 
 ## What to do when an integration shows an error
 
-If an integration shows an **error** status or an **expired** or **revoked** auth state, open the integration detail in **Account Settings > Integrations** and follow the prompt to re-authenticate. You'll go through the OAuth flow again, and once complete Mentionpath will resume syncing from where it left off.
+If an integration shows an **error** status or an **expired** or **revoked** auth state, open the integration detail in **Account → Integrations** and follow the prompt to re-authenticate.
 
 If re-authenticating doesn't resolve the issue, check that:
 
@@ -56,8 +62,8 @@ If re-authenticating doesn't resolve the issue, check that:
 
 ## Integrations are per domain
 
-Each domain you manage in Mentionpath has its own set of integrations. Connecting GA4 or Search Console for one domain does not affect other domains. You can connect multiple GA4 properties or multiple GSC properties to a single domain — the Traffic dashboard lets you switch between them using the property selector.
+Each domain you manage in Mentionpath has its own set of integrations. Connecting GA4, Search Console, or Webflow for one domain does not affect other domains.
 
 <Info>
-Data from connected integrations appears in the **Traffic** dashboard. Use the connector selector in the dashboard filter bar to switch between Google Analytics and Search Console views.
+Traffic data appears in the **Traffic** dashboard. Use the connector selector in the dashboard filter bar to switch between Google Analytics and Search Console views.
 </Info>

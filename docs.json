@@ -52,7 +52,8 @@
             "pages": [
               "integrations/overview",
               "integrations/google-analytics",
-              "integrations/google-search-console"
+              "integrations/google-search-console",
+              "integrations/webflow"
             ]
           },
           {
@@ -64,8 +65,53 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Getting started",
+            "pages": [
+              "api/authentication",
+              "api/scopes-and-approvals"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "openapi": {
+              "source": "openapi.yaml",
+              "directory": "api-reference"
+            }
+          }
+        ]
+      },
+      {
+        "tab": "MCP",
+        "groups": [
+          {
+            "group": "Connect",
+            "pages": [
+              "mcp/overview",
+              "mcp/client-setup",
+              "mcp/scopes-and-approvals"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "mcp/tools-reference",
+              "mcp/resources-and-prompts"
+            ]
+          }
+        ]
       }
     ]
+  },
+  "api": {
+    "baseUrl": "https://api.mentionpath.ai",
+    "auth": {
+      "method": "bearer"
+    }
   },
   "appearance": {
     "strict": true

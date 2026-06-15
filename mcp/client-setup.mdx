@@ -1,0 +1,81 @@
+---
+title: "Connect an MCP client"
+description: "Step-by-step setup for Claude, ChatGPT, Cursor, and other MCP clients."
+sidebarTitle: "Client setup"
+---
+
+Use the MCP URL `https://api.mentionpath.ai/mcp`. Most clients run OAuth on first connect — sign in to Mentionpath and approve the requested scopes.
+
+## Claude (Desktop & web)
+
+<Steps>
+  <Step title="Open Connectors">
+    In Claude, go to **Settings → Connectors** and choose **Add custom connector**.
+  </Step>
+  <Step title="Paste the MCP URL">
+    Enter `https://api.mentionpath.ai/mcp` as the connector URL.
+  </Step>
+  <Step title="Authorize">
+    Approve access in the browser when Claude opens the OAuth consent screen.
+  </Step>
+</Steps>
+
+## ChatGPT
+
+<Steps>
+  <Step title="Enable connectors">
+    In ChatGPT settings, enable connectors (Developer mode) and add a new MCP server.
+  </Step>
+  <Step title="Paste the MCP URL">
+    Use `https://api.mentionpath.ai/mcp` as the server URL.
+  </Step>
+  <Step title="Authorize">
+    Sign in to Mentionpath and approve the requested scopes.
+  </Step>
+</Steps>
+
+## Cursor
+
+Add Mentionpath to your MCP config, then enable it in Cursor settings:
+
+```json
+{
+  "mcpServers": {
+    "mentionpath": {
+      "url": "https://api.mentionpath.ai/mcp"
+    }
+  }
+}
+```
+
+Open **Cursor → Settings → MCP**, toggle Mentionpath on, and complete OAuth in the browser.
+
+## Claude Code (CLI)
+
+```bash
+claude mcp add mentionpath --transport http --url https://api.mentionpath.ai/mcp
+```
+
+## VS Code
+
+```json
+{
+  "servers": {
+    "mentionpath": {
+      "type": "http",
+      "url": "https://api.mentionpath.ai/mcp"
+    }
+  }
+}
+```
+
+## Bearer token (advanced)
+
+For clients that accept a static token instead of OAuth:
+
+```bash
+npx mcp-remote https://api.mentionpath.ai/mcp \
+  --header "Authorization: Bearer YOUR_TOKEN"
+```
+
+Create tokens under **Account → API** in the Mentionpath app.
